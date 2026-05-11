@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activation - Accès Premium</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 480px;
+            width: 100%;
+            padding: 48px 40px;
+            animation: slideIn 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #1a202c;
+            margin-bottom: 8px;
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 32px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #2d3748;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.2s;
+            font-family: inherit;
+            background: white;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 24px rgba(102, 126, 234, 0.35);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 16px;
+            height: 16px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .success-page {
+            display: none;
+            text-align: center;
+        }
+
+        .code-box {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border: 3px dashed #667eea;
+            border-radius: 16px;
+            padding: 32px 24px;
+            margin: 32px 0;
+        }
+
+        .code-label {
+            color: #718096;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .code-text {
+            font-size: 36px;
+            font-weight: 800;
+            color: #667eea;
+            letter-spacing: 3px;
+            font-family: 'Courier New', monospace;
+            margin: 12px 0;
+            word-break: break-all;
+        }
+
+        .copy-btn {
+            background: #48bb78;
+            margin-top: 16px;
+            font-size: 14px;
+            padding: 12px 24px;
+            width: auto;
+            display: inline-flex;
+        }
+
+        .copy-btn:hover {
+            background: #38a169;
+            transform: translateY(-2px);
+        }
+
+        .instructions {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 24px;
+            border-radius: 12px;
+            margin: 24px 0;
+            text-align: left;
+        }
+
+        .instructions h3 {
+            color: #856404;
+            margin-bottom: 16px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            color: #856404;
+        }
+
+        .instructions li {
+            margin: 12px 0;
+            line-height: 1.6;
+        }
+
+        .instructions code {
+            background: rgba(0,0,0,0.1);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+
+        .discord-btn {
+            background: #5865F2;
+            margin-top: 8px;
+        }
+
+        .discord-btn:hover {
+            background: #4752C4;
+        }
+
+        .emoji {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .error {
+            background: #fed7d7;
+            border: 2px solid #fc8181;
+            color: #c53030;
+            padding: 16px;
+            border-radius: 12px;
+            margin-top: 24px;
+            display: none;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 32px 24px;
+            }
+            
+            h1 {
+                font-size: 28px;
+            }
+            
+            .code-text {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- PAGE 1 : FORMULAIRE -->
+        <div id="formPage">
+            <h1>🎉 Bienvenue !</h1>
+            <p class="subtitle">Entre ton email pour recevoir ton code d'accès Premium.</p>
+
+            <form id="onboardingForm">
+                <div class="form-group">
+                    <label for="email">📧 Ton adresse email</label>
+                    <input 
+                        type="email" 
+                        id="email" 
+                        required 
+                        placeholder="exemple@email.com"
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="produit">📦 Produit acheté</label>
+                    <select id="produit" required>
+                        <option value="">-- Sélectionne ton produit --</option>
+                        <option value="Guide Sneakers">Guide Sneakers (29€)</option>
+                        <option value="Guide Streetwear">Guide Streetwear (19€)</option>
+                        <option value="Guide Luxe">Guide Luxe (49€)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn" id="submitBtn">
+                    Générer mon code →
+                </button>
+            </form>
+
+            <div class="error" id="error"></div>
+        </div>
+
+        <!-- PAGE 2 : CODE + INSTRUCTIONS -->
+        <div class="success-page" id="successPage">
+            <div class="emoji">🎊</div>
+            <h1>Code généré !</h1>
+            <p class="subtitle">Voici ton code d'accès Premium unique</p>
+
+            <div class="code-box">
+                <div class="code-label">Ton code unique</div>
+                <div class="code-text" id="generatedCode">CHARGEMENT...</div>
+                <button class="btn copy-btn" onclick="copyCode()">
+                    📋 Copier le code
+                </button>
+            </div>
+
+            <div class="instructions">
+                <h3>📌 Comment activer ton accès :</h3>
+                <ol>
+                    <li>Clique sur le bouton ci-dessous pour rejoindre le serveur Discord</li>
+                    <li>Va dans le salon <strong>#activation</strong></li>
+                    <li>Utilise la commande : <code>/verify</code> puis colle ton code</li>
+                    <li>Profite de ton accès Premium ! 💎</li>
+                </ol>
+            </div>
+
+            <button class="btn discord-btn" onclick="joinDiscord()">
+                🚀 Rejoindre Discord
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===================================
+        // CONFIGURATION
+        // ===================================
+        
+        // 🔧 REMPLACE CETTE URL PAR TON WEBHOOK N8N
+        const N8N_WEBHOOK_URL = 'https://n8n-xijf.onrender.com/webhook/onboarding';
+        
+        // 🔧 REMPLACE CE LIEN PAR TON LIEN D'INVITATION DISCORD
+        const DISCORD_INVITE_LINK = 'https://discord.gg/CsJSMXkF5h';
+
+        // ===================================
+        // PRÉ-REMPLISSAGE DEPUIS URL
+        // ===================================
+        
+        const urlParams = new URLSearchParams(window.location.search);
+        const emailFromUrl = urlParams.get('email');
+        const productFromUrl = urlParams.get('product');
+
+        if (emailFromUrl) {
+            document.getElementById('email').value = emailFromUrl;
+        }
+        if (productFromUrl) {
+            document.getElementById('produit').value = productFromUrl;
+        }
+
+        // ===================================
+        // SOUMISSION DU FORMULAIRE
+        // ===================================
+        
+        document.getElementById('onboardingForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value.trim();
+            const produit = document.getElementById('produit').value;
+
+            // Validation basique
+            if (!email || !produit) {
+                showError('❌ Tous les champs sont obligatoires.');
+                return;
+            }
+
+            // Désactiver le bouton et afficher le chargement
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span class="spinner"></span> Génération...';
+            
+            document.getElementById('error').style.display = 'none';
+
+            try {
+                const response = await fetch(N8N_WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        produit: produit,
+                        timestamp: new Date().toISOString()
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Erreur HTTP: ${response.status}`);
+                }
+
+                const data = await response.json();
+
+                if (data.success && data.code) {
+                    // Afficher le code
+                    document.getElementById('generatedCode').textContent = data.code;
+                    
+                    // Changer de page
+                    document.getElementById('formPage').style.display = 'none';
+                    document.getElementById('successPage').style.display = 'block';
+                } else {
+                    throw new Error(data.message || 'Erreur lors de la génération du code');
+                }
+
+            } catch (error) {
+                console.error('Erreur:', error);
+                showError('❌ Une erreur est survenue. Vérifie ta connexion et réessaie. Si le problème persiste, contacte le support.');
+                
+                // Réactiver le bouton
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = 'Générer mon code →';
+            }
+        });
+
+        // ===================================
+        // FONCTIONS UTILITAIRES
+        // ===================================
+        
+        function showError(message) {
+            const errorDiv = document.getElementById('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        function copyCode() {
+            const code = document.getElementById('generatedCode').textContent;
+            navigator.clipboard.writeText(code).then(() => {
+                const btn = event.target;
+                const originalText = btn.innerHTML;
+                btn.innerHTML = '✅ Copié !';
+                btn.style.background = '#38a169';
+                
+                setTimeout(() => {
+                    btn.innerHTML = originalText;
+                    btn.style.background = '#48bb78';
+                }, 2000);
+            }).catch(err => {
+                alert('Erreur lors de la copie. Copie manuellement le code.');
+            });
+        }
+
+        function joinDiscord() {
+            window.open(DISCORD_INVITE_LINK, '_blank');
+        }
+    </script>
+</body>
+</html>
